@@ -1,0 +1,925 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mosaic profile",
+  "description": "Everything chosen for one display: settings, the home page's cards, pages and entities.",
+  "type": "object",
+  "required": [
+    "mosaic_profile"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "description": "Where the editor finds this schema.",
+      "type": "string"
+    },
+    "mosaic_profile": {
+      "description": "The format's version.",
+      "const": 1
+    },
+    "name": {
+      "description": "The profile's name, for people.",
+      "type": "string"
+    },
+    "settings": {
+      "description": "Settings by id. They are set once, when the profile is taken in; what is changed on the display afterwards stays changed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display.brightness": {
+          "description": "Display: Brightness (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1,
+          "default": 0.8
+        },
+        "display.auto_brightness": {
+          "description": "Display: Auto brightness. Follow the light sensor where there is one",
+          "type": "boolean",
+          "default": false
+        },
+        "display.night_dim": {
+          "description": "Display: Dim at night",
+          "type": "boolean",
+          "default": true
+        },
+        "display.night_start": {
+          "description": "Display: Night starts",
+          "type": "string",
+          "enum": [
+            "20:00",
+            "21:00",
+            "22:00",
+            "23:00",
+            "00:00"
+          ],
+          "default": "22:00"
+        },
+        "display.night_end": {
+          "description": "Display: Night ends",
+          "type": "string",
+          "enum": [
+            "05:00",
+            "06:00",
+            "07:00",
+            "08:00",
+            "09:00"
+          ],
+          "default": "07:00"
+        },
+        "display.night_level": {
+          "description": "Display: Night brightness (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.6,
+          "default": 0.2
+        },
+        "display.screen_off": {
+          "description": "Display: Screen off after",
+          "type": "string",
+          "enum": [
+            "never",
+            "1m",
+            "5m",
+            "15m",
+            "30m",
+            "1h"
+          ],
+          "default": "never"
+        },
+        "display.presence": {
+          "description": "Display: When nobody's here. Uses the room's motion or presence sensors",
+          "type": "string",
+          "enum": [
+            "off",
+            "dim",
+            "screen_off"
+          ],
+          "default": "off"
+        },
+        "display.presence_delay": {
+          "description": "Display: Nobody here for",
+          "type": "string",
+          "enum": [
+            "1m",
+            "5m",
+            "10m",
+            "15m",
+            "30m"
+          ],
+          "default": "10m"
+        },
+        "display.rotation": {
+          "description": "Display: Rotation. Applies after a restart on some boards",
+          "type": "string",
+          "enum": [
+            "0",
+            "90",
+            "180",
+            "270"
+          ],
+          "default": "0"
+        },
+        "display.low_effects": {
+          "description": "Display: Low effects. Flat surfaces, no glow or shadows",
+          "type": "boolean",
+          "default": false
+        },
+        "display.animations": {
+          "description": "Display: Animations",
+          "type": "boolean",
+          "default": true
+        },
+        "display.voice_button": {
+          "description": "Display: Voice button. How Assist starts: a glowing orb, a mic in the header, or keys only",
+          "type": "string",
+          "enum": [
+            "orb",
+            "compact",
+            "hidden"
+          ],
+          "default": "orb"
+        },
+        "display.clock_24h": {
+          "description": "Display: 24-hour clock",
+          "type": "boolean",
+          "default": true
+        },
+        "display.clock_seconds": {
+          "description": "Display: Show seconds",
+          "type": "boolean",
+          "default": false
+        },
+        "display.text_size": {
+          "description": "Display: Text size. Larger text and buttons; fewer widgets fit",
+          "type": "string",
+          "enum": [
+            "normal",
+            "large",
+            "larger"
+          ],
+          "default": "normal"
+        },
+        "display.reduce_motion": {
+          "description": "Display: Reduce motion. Cross-fades instead of movement",
+          "type": "boolean",
+          "default": false
+        },
+        "display.language": {
+          "description": "Display: Language. Dates and numbers follow the language",
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "de",
+            "ru"
+          ],
+          "default": "auto"
+        },
+        "layout.preset": {
+          "description": "Layout: Layout",
+          "type": "string",
+          "enum": [
+            "adaptive",
+            "focus",
+            "dashboard",
+            "ambient",
+            "media",
+            "slim_media",
+            "split"
+          ],
+          "default": "adaptive"
+        },
+        "layout.hidden": {
+          "description": "Layout: Hidden widgets. Never shown Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.pinned": {
+          "description": "Layout: Pinned widget. Kept on screen whenever it fits Takes ids from the home (widgets).",
+          "type": "string",
+          "examples": [
+            "none"
+          ],
+          "default": "none"
+        },
+        "layout.hint_big": {
+          "description": "Layout: Keep large. Never smaller than its normal size Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.hint_small": {
+          "description": "Layout: Keep small. Only a compact card or a chip Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.hint_always": {
+          "description": "Layout: Always show. Shown whenever it can fit at all, even a small chip Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.order_earlier": {
+          "description": "Layout: Show earlier. Placed ahead of where its priority alone would put it Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.order_later": {
+          "description": "Layout: Show later. Placed behind where its priority alone would put it Takes ids from the home (widgets).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "layout.max_widgets": {
+          "description": "Layout: Most widgets at once. 0 = as many as fit",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6,
+          "default": 0
+        },
+        "layout.music_left": {
+          "description": "Layout: Music on the left. Landscape screens",
+          "type": "boolean",
+          "default": true
+        },
+        "layout.return_home": {
+          "description": "Layout: Back to home after. Closes settings and clears focus when idle",
+          "type": "string",
+          "enum": [
+            "10s",
+            "30s",
+            "1m",
+            "5m",
+            "never"
+          ],
+          "default": "30s"
+        },
+        "layout.room_pages": {
+          "description": "Layout: Room pages. Swipe, page dots or the keys reach another room's lights, climate and music",
+          "type": "boolean",
+          "default": true
+        },
+        "layout.more_pages": {
+          "description": "Layout: More pages. Widgets that do not fit on home, a swipe away",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 2
+        },
+        "layout.cameras_page": {
+          "description": "Layout: Cameras page. Every camera on a page of its own, a swipe away",
+          "type": "boolean",
+          "default": true
+        },
+        "layout.page_slide": {
+          "description": "Layout: Slide between pages. Pages glide sideways as they change",
+          "type": "boolean",
+          "default": true
+        },
+        "layout.page_ahead": {
+          "description": "Layout: Draw pages ahead. The next pages are drawn while idle, so a swipe starts at once",
+          "type": "boolean",
+          "default": true
+        },
+        "theme.id": {
+          "description": "Theme: Theme",
+          "type": "string",
+          "enum": [
+            "auto",
+            "midnight",
+            "daylight",
+            "nightstand",
+            "contrast"
+          ],
+          "default": "auto"
+        },
+        "theme.auto_by": {
+          "description": "Theme: Auto switches by",
+          "type": "string",
+          "enum": [
+            "time",
+            "sun"
+          ],
+          "default": "time"
+        },
+        "theme.accent": {
+          "description": "Theme: Accent colour",
+          "type": "string",
+          "enum": [
+            "default",
+            "coral",
+            "amber",
+            "lime",
+            "teal",
+            "sky",
+            "violet",
+            "rose"
+          ],
+          "default": "default"
+        },
+        "theme.sky": {
+          "description": "Theme: Living sky. Sun, moon and weather behind the cards",
+          "type": "boolean",
+          "default": true
+        },
+        "theme.artwork_tint": {
+          "description": "Theme: Tint with album art",
+          "type": "boolean",
+          "default": true
+        },
+        "morning.enabled": {
+          "description": "Morning: Morning ritual. A short good morning after the night",
+          "type": "boolean",
+          "default": true
+        },
+        "morning.start": {
+          "description": "Morning: Starts. When night ends (Display), or at sunrise",
+          "type": "string",
+          "enum": [
+            "night_end",
+            "sunrise"
+          ],
+          "default": "night_end"
+        },
+        "morning.weather": {
+          "description": "Morning: Weather and rain",
+          "type": "boolean",
+          "default": true
+        },
+        "morning.calendar": {
+          "description": "Morning: First event",
+          "type": "boolean",
+          "default": true
+        },
+        "morning.air": {
+          "description": "Morning: Air quality",
+          "type": "boolean",
+          "default": true
+        },
+        "morning.reminder": {
+          "description": "Morning: Reminder. Bin day or a reminder from Home Assistant",
+          "type": "boolean",
+          "default": true
+        },
+        "suggest.enabled": {
+          "description": "Suggestions: Suggestions. What you usually do around now",
+          "type": "boolean",
+          "default": true
+        },
+        "suggest.max": {
+          "description": "Suggestions: Show at most",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2,
+          "default": 2
+        },
+        "suggest.learn_physical": {
+          "description": "Suggestions: Learn from switches. Wall switches and dimmers count, automations don't",
+          "type": "boolean",
+          "default": true
+        },
+        "suggest.users": {
+          "description": "Suggestions: Learn from people. None ticked = everyone Takes ids from the home (ha_users).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "media.player": {
+          "description": "Media: Default player Takes ids from the home (media_players).",
+          "type": "string",
+          "examples": [
+            "auto"
+          ],
+          "default": "auto"
+        },
+        "media.follow_playing": {
+          "description": "Media: Follow the playing player",
+          "type": "boolean",
+          "default": true
+        },
+        "media.keep_paused": {
+          "description": "Media: Keep the card when paused",
+          "type": "boolean",
+          "default": true
+        },
+        "media.paused_hold": {
+          "description": "Media: Keep it for (min)",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 10
+        },
+        "media.keep_card": {
+          "description": "Media: Always keep the card. Shows the last track when nothing plays",
+          "type": "boolean",
+          "default": true
+        },
+        "media.show_art": {
+          "description": "Media: Album art",
+          "type": "boolean",
+          "default": true
+        },
+        "media.art_fill": {
+          "description": "Media: Cover fills the card. Words and buttons keep off faces",
+          "type": "boolean",
+          "default": false
+        },
+        "media.volume_step": {
+          "description": "Media: Volume step (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.1,
+          "default": 0.04
+        },
+        "media.lyrics": {
+          "description": "Media: Lyrics",
+          "type": "boolean",
+          "default": true
+        },
+        "media.lyrics_line": {
+          "description": "Media: Current line on the card",
+          "type": "boolean",
+          "default": true
+        },
+        "media.favourite_button": {
+          "description": "Media: Heart on the card",
+          "type": "boolean",
+          "default": true
+        },
+        "media.party_auto": {
+          "description": "Media: Party mode for party playlists. Opens the visualiser when a playlist named party plays",
+          "type": "boolean",
+          "default": false
+        },
+        "media.party_style": {
+          "description": "Media: Party style. Auto changes it every few tracks",
+          "type": "string",
+          "enum": [
+            "auto",
+            "random",
+            "visualiser",
+            "vinyl",
+            "warp",
+            "kaleidoscope",
+            "synthwave",
+            "poster",
+            "scope"
+          ],
+          "default": "auto"
+        },
+        "media.party_style_every": {
+          "description": "Media: Tracks per style. For Auto and Random",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1
+        },
+        "media.move_here": {
+          "description": "Media: Offer to move music here. When someone comes in while another room plays",
+          "type": "boolean",
+          "default": true
+        },
+        "media.move_here_auto": {
+          "description": "Media: Move it by itself. Only from rooms nobody is in",
+          "type": "boolean",
+          "default": false
+        },
+        "media.move_here_cooldown": {
+          "description": "Media: Not again for. After a move or Not now (min)",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 10
+        },
+        "climate.entities": {
+          "description": "Climate: Thermostats. None ticked = all Takes ids from the home (climates).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "climate.step": {
+          "description": "Climate: Temperature step",
+          "type": "string",
+          "enum": [
+            "0.1",
+            "0.5",
+            "1"
+          ],
+          "default": "0.5"
+        },
+        "climate.show_humidity": {
+          "description": "Climate: Show humidity",
+          "type": "boolean",
+          "default": true
+        },
+        "lights.entities": {
+          "description": "Lights: Lights. None ticked = all in the room Takes ids from the home (lights).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "lights.show_scenes": {
+          "description": "Lights: Show scenes",
+          "type": "boolean",
+          "default": true
+        },
+        "lights.brightness_step": {
+          "description": "Lights: Brightness step (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.25,
+          "default": 0.1
+        },
+        "lights.follow_art": {
+          "description": "Lights: Follow album art. Lights take the colours of what's playing",
+          "type": "boolean",
+          "default": false
+        },
+        "lights.art_entities": {
+          "description": "Lights: Lights to colour. None ticked = all colour lights Takes ids from the home (colour_lights).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "lights.art_brightness": {
+          "description": "Lights: Art brightness. Brightest the lights go (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1,
+          "default": 0.8
+        },
+        "lights.art_transition": {
+          "description": "Lights: Fade speed",
+          "type": "string",
+          "enum": [
+            "slow",
+            "normal",
+            "fast"
+          ],
+          "default": "normal"
+        },
+        "lights.art_include_off": {
+          "description": "Lights: Include lights that are off",
+          "type": "boolean",
+          "default": false
+        },
+        "lights.art_colour_temp": {
+          "description": "Lights: Whites follow the warmth. White-only lights take a warm or cool tone",
+          "type": "boolean",
+          "default": true
+        },
+        "lights.art_party": {
+          "description": "Lights: Pulse in party mode. A gentle change every 2 s or more, with the tempo",
+          "type": "boolean",
+          "default": false
+        },
+        "alerts.muted": {
+          "description": "Alerts: Muted rules Takes ids from the home (alert_rules).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "alerts.min_severity": {
+          "description": "Alerts: Show from",
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ],
+          "default": "info"
+        },
+        "alerts.sound": {
+          "description": "Alerts: Sound. When an alert appears",
+          "type": "boolean",
+          "default": true
+        },
+        "assist.enabled": {
+          "description": "Assist: Assist",
+          "type": "boolean",
+          "default": true
+        },
+        "assist.wake_word": {
+          "description": "Assist: Wake word. Listen for the wake word",
+          "type": "boolean",
+          "default": false
+        },
+        "assist.mic_muted": {
+          "description": "Assist: Microphone off. The wake word doesn't listen until this is off again",
+          "type": "boolean",
+          "default": false
+        },
+        "assist.volume": {
+          "description": "Assist: Response volume (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.7
+        },
+        "assist.show_transcript": {
+          "description": "Assist: Show what I said",
+          "type": "boolean",
+          "default": true
+        },
+        "assist.dismiss_s": {
+          "description": "Assist: Keep the answer. After it has been spoken (s)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "default": 4
+        },
+        "ha.area": {
+          "description": "Home Assistant: Area Takes ids from the home (areas).",
+          "type": "string",
+          "examples": [
+            "auto"
+          ],
+          "default": "auto"
+        },
+        "ha.house_floor": {
+          "description": "Home Assistant: Map starts on Takes ids from the home (floors).",
+          "type": "string",
+          "examples": [
+            "auto"
+          ],
+          "default": "auto"
+        },
+        "ha.house_areas": {
+          "description": "Home Assistant: Rooms on the map. None ticked = all Takes ids from the home (house_areas).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "ha.house_presence": {
+          "description": "Home Assistant: Show movement. Show where someone is moving",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.house_tap": {
+          "description": "Home Assistant: Tapping a room",
+          "type": "string",
+          "enum": [
+            "sheet",
+            "switch"
+          ],
+          "default": "sheet"
+        },
+        "ha.leaving": {
+          "description": "Home Assistant: Before you go. What's still on when you head out",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.leaving_doors": {
+          "description": "Home Assistant: Doors that start it. None ticked = all Takes ids from the home (leaving_doors).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "ha.leaving_preset": {
+          "description": "Home Assistant: Heating while away",
+          "type": "string",
+          "enum": [
+            "eco",
+            "away",
+            "target",
+            "none"
+          ],
+          "default": "eco"
+        },
+        "ha.leaving_temp": {
+          "description": "Home Assistant: Away temperature. Heating above it is listed (°)",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 22,
+          "default": 17
+        },
+        "ha.doorbell": {
+          "description": "Home Assistant: Doorbell takes over. Who's at the door, with replies",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.doorbell_dismiss": {
+          "description": "Home Assistant: Doorbell closes after. Untouched (s)",
+          "type": "number",
+          "minimum": 15,
+          "maximum": 300,
+          "default": 60
+        },
+        "ha.doorbell_motion": {
+          "description": "Home Assistant: Motion at the door. A small chip; tap for the camera",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.doorbell_duck": {
+          "description": "Home Assistant: Lower the music. While the doorbell card is up",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.doorbell_duck_level": {
+          "description": "Home Assistant: Music volume at the door (0 to 1: 0.4 is 40 %)",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.6,
+          "default": 0.3
+        },
+        "ha.timer_ring": {
+          "description": "Home Assistant: Timer ring takes over. A finished timer, with dismiss and snooze",
+          "type": "boolean",
+          "default": true
+        },
+        "ha.timer_snooze": {
+          "description": "Home Assistant: Snooze for. How long Snooze starts it again for (min)",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 5
+        },
+        "ha.panels": {
+          "description": "Home Assistant: Work with other panels. Timers and alerts from other rooms",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "cards": {
+      "description": "The home page's cards, most wanted first. A card with the id of one the home already has changes that card; a new id adds one; cards not named stay as they are, after the named ones.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/card"
+      }
+    },
+    "pages": {
+      "description": "Pages after home, in this order: room pages and custom pages.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/page"
+      }
+    },
+    "entities": {
+      "description": "Which Home Assistant entities feed the cards (the mapping). Left out: they are discovered.",
+      "type": "object"
+    }
+  },
+  "definitions": {
+    "card": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Which card.",
+          "enum": [
+            "clock",
+            "climate",
+            "media",
+            "assist",
+            "timers",
+            "lights",
+            "alerts",
+            "house",
+            "air_quality",
+            "calendar",
+            "covers",
+            "door_lock",
+            "energy",
+            "camera",
+            "cameras"
+          ]
+        },
+        "id": {
+          "description": "Which card of that type: the type's name by default, so { \"type\": \"clock\" } is the home's own clock. A new id adds a second card (a second thermostat, say).",
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "description": "The thermostat or player it shows: a key of the entities mapping.",
+          "type": "string"
+        },
+        "sources": {
+          "description": "Several of them: a thermostat card that pages between rooms.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "size": {
+          "description": "auto: the layout decides. small: never larger than compact. big: never smaller than a full card. glance: a chip at most.",
+          "enum": [
+            "auto",
+            "small",
+            "big",
+            "glance"
+          ],
+          "default": "auto"
+        },
+        "pin": {
+          "description": "Always first.",
+          "type": "boolean",
+          "default": false
+        },
+        "always": {
+          "description": "Never dropped to make room: while it has something to show, it is on screen.",
+          "type": "boolean",
+          "default": false
+        },
+        "hide": {
+          "description": "Never shown.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "defaultSnippets": [
+        {
+          "label": "card",
+          "body": {
+            "type": "$1"
+          }
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The page's id: made from the room or the position when left out.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "description": "The page's title.",
+          "type": "string"
+        },
+        "room": {
+          "description": "A room page: the id of a room of the house map.",
+          "type": "string",
+          "minLength": 1
+        },
+        "cards": {
+          "description": "A custom page: its own cards, each of which stays on the page while it has something to show.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/card"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "room"
+          ]
+        },
+        {
+          "required": [
+            "cards"
+          ]
+        }
+      ]
+    }
+  }
+}

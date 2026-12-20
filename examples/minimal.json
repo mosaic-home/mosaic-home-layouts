@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/profile.schema.json",
+  "mosaic_profile": 1,
+  "name": "Minimal",
+  "settings": {
+    "theme.id": "daylight",
+    "display.brightness": 0.6
+  }
+}

@@ -1,0 +1,85 @@
+MOSAIC-INV 1
+H	living_room
+F	upstairs	Upstairs
+F	downstairs	Downstairs
+A	hallway	downstairs	Hallway
+A	living_room	downstairs	Living Room
+A	kitchen	downstairs	Kitchen
+A	study	downstairs	Study
+A	bedroom	upstairs	Bedroom
+A	kids_room	upstairs	Kids Room
+A	bathroom	upstairs	Bathroom
+A	garden		Garden
+E	weather.forecast_home				Forecast Home
+E	weather.garden_station	garden			Garden station
+E	climate.living_room	living_room			Living Room thermostat
+E	climate.bedroom	bedroom			Bedroom radiator
+E	climate.kids_room	kids_room			Kids Room radiator
+E	media_player.living_room_speaker	living_room	m	speaker	Living Room speaker
+E	media_player.living_room_speaker_2	living_room		speaker	Living Room speaker
+E	media_player.living_room_tv	living_room		tv	Living Room TV
+E	media_player.kitchen_radio	kitchen	m	speaker	Kitchen radio
+E	media_player.study_speaker	study	m	speaker	Study speaker
+E	media_player.web_browser		m		Web player (Browser)
+E	media_player.bedroom_speaker	bedroom		speaker	Bedroom speaker
+E	light.living_room_ceiling	living_room			Living Room ceiling
+E	light.floor_lamp	living_room			Floor lamp
+E	light.tv_strip	living_room			TV strip
+E	light.living_room_lamps	living_room	g		Living Room lamps
+E	light.reading_lamp	living_room			Reading lamp
+E	light.side_lamp	living_room			Side lamp
+E	light.kitchen_island	kitchen			Kitchen island
+E	light.kitchen_strip	kitchen			Kitchen strip
+E	light.kitchen_ceiling	kitchen			Kitchen ceiling
+E	light.hallway	hallway			Hallway
+E	light.desk_lamp	study			Desk lamp
+E	light.wall_panel_backlight	study			Wall panel Backlight
+E	light.bedside_left	bedroom			Bedside left
+E	light.bedside_right	bedroom			Bedside right
+E	light.night_light	kids_room			Night light
+E	light.bathroom_mirror	bathroom			Bathroom mirror
+E	light.string_lights	garden			String lights
+E	camera.front_garden	garden			Front garden
+E	camera.hallway	hallway			Hallway camera
+E	binary_sensor.living_room_motion	living_room		motion	Living Room motion
+E	binary_sensor.kitchen_presence	kitchen		occupancy	Kitchen presence
+E	binary_sensor.study_motion	study		motion	Study motion
+E	binary_sensor.front_door	hallway		door	Front door
+E	binary_sensor.back_door	kitchen		door	Back door
+E	binary_sensor.bedroom_window	bedroom		window	Bedroom window
+E	binary_sensor.bathroom_leak	bathroom		moisture	Bathroom leak
+E	binary_sensor.kitchen_smoke	kitchen		smoke	Kitchen smoke
+E	sensor.study_temperature	study		temperature	Study temperature
+E	sensor.bathroom_temperature	bathroom		temperature	Bathroom temperature
+E	sensor.house_power			power	House power
+E	sensor.energy_today			energy	Energy today
+E	sensor.example_air_city_index_aqi			aqi	Example Air City index AQI	dev_air
+E	sensor.example_air_city_index_category			enum	Example Air City index category	dev_air
+E	sensor.example_air_city_index_dominant_pollutant			enum	Example Air City index dominant pollutant	dev_air
+E	sensor.example_air_overall_air_quality_index			aqi	Example Air Overall Air Quality Index	dev_air
+E	sensor.example_air_pm2_5			pm25	Example Air PM2.5	dev_air
+E	sensor.example_air_nitrogen_dioxide			nitrogen_dioxide	Example Air Nitrogen dioxide	dev_air
+E	scene.living_room_relax	living_room			Relax
+E	scene.movie_night	living_room			Movie night
+E	scene.kitchen_bright	kitchen			Kitchen bright
+E	timer.pasta	kitchen			Pasta
+E	timer.laundry				Laundry
+E	calendar.family				Family
+E	calendar.bin_days				Bin days
+E	cover.living_room_blinds	living_room		blind	Living Room blinds
+E	cover.garage_door			garage	Garage door
+E	lock.front_door	hallway			Front door lock
+E	person.alex				Alex
+E	person.sam				Sam
+E	event.front_door_ding	hallway	r	doorbell	Front Door Ding	dev_bell	Front Doorbell
+E	camera.front_door_live_view	hallway			Front Door Live view	dev_bell	Front Doorbell
+E	binary_sensor.front_door_motion	hallway		motion	Front Door Motion	dev_bell	Front Doorbell
+E	binary_sensor.dishwasher_door	kitchen		door	Dishwasher door	dev_dish
+E	sensor.dishwasher_operation_state	kitchen		enum	Dishwasher Operation state	dev_dish
+E	sensor.dishwasher_remaining_program_time	kitchen		timestamp	Dishwasher Remaining program time	dev_dish
+E	binary_sensor.smoke_alarm_battery	kitchen		battery	Smoke alarm battery
+E	sensor.hallway_sensor_battery			battery	Hallway sensor battery			%
+E	todo.reminders				Reminders
+E	todo.shopping_list				Shopping list
+G	light.living_room_lamps	light.floor_lamp,light.reading_lamp,light.side_lamp
+END	0

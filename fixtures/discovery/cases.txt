@@ -1,0 +1,327 @@
+# Discovery: inventories in, plans out (docs/discovery.md). Every implementation runs these cases
+# and must pick the same entities.
+#
+# === <inventory file> | <area, by id or name; empty = the inventory's own H line>
+# followed by the expected plan, up to END.
+
+=== house.inv | 
+MOSAIC-PLAN 1
+H	living_room	Living Room
+W	weather.forecast_home
+C	climate.living_room	Living Room
+C	climate.bedroom	Bedroom
+C	climate.kids_room	Kids Room
+M	media_player.living_room_speaker
+M	media_player.living_room_tv
+S	media_player.kitchen_radio
+S	media_player.study_speaker
+P	media_player.bedroom_speaker
+P	media_player.web_browser
+L	light.floor_lamp	
+L	light.living_room_ceiling	
+L	light.reading_lamp	
+L	light.side_lamp	
+L	light.tv_strip	
+EP	sensor.house_power
+ET	sensor.energy_today
+Q	sensor.example_air_city_index_aqi	sensor.example_air_city_index_category	sensor.example_air_city_index_dominant_pollutant	Example Air
+QP	sensor.example_air_pm2_5
+QP	sensor.example_air_nitrogen_dioxide
+K	camera.front_garden	Garden
+K	camera.front_door_live_view	Hallway
+K	camera.hallway	Hallway
+SC	scene.living_room_relax
+SC	scene.movie_night
+TI	timer.laundry
+TI	timer.pasta
+CA	calendar.bin_days
+CA	calendar.family
+CV	cover.living_room_blinds
+LK	lock.front_door
+DR	binary_sensor.back_door
+DR	binary_sensor.dishwasher_door
+DR	binary_sensor.front_door
+RM	todo.reminders
+AR	b	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	b	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+AR	b	binary_sensor.back_door	door	Back door
+AR	b	binary_sensor.bedroom_window	window	Bedroom window
+AR	b	binary_sensor.dishwasher_door	door	Dishwasher door
+AR	b	binary_sensor.front_door	door	Front door
+AR	c	cover.garage_door	garage	Garage door
+AR	l	binary_sensor.smoke_alarm_battery	battery	Smoke alarm battery
+AR	l	sensor.hallway_sensor_battery	battery	Hallway sensor battery
+AR	o	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	o	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+DB	event.front_door_ding	Front Doorbell	camera.front_door_live_view	binary_sensor.front_door_motion
+LP	person.alex
+LP	person.sam
+LD	binary_sensor.back_door	Back door
+LD	binary_sensor.front_door	Front door
+LD	cover.garage_door	Garage door
+LA	sensor.dishwasher_operation_state	Dishwasher	sensor.dishwasher_remaining_program_time	dishwasher
+LT	media_player.living_room_tv	Living Room
+F	upstairs	1	Upstairs
+A	bedroom	Bedroom
+al	light.bedside_left	Bedside left
+al	light.bedside_right	Bedside right
+am	media_player.bedroom_speaker	Bedroom speaker
+ao	binary_sensor.bedroom_window	window	Bedroom window
+ac	climate.bedroom
+A	kids_room	Kids Room
+al	light.night_light	Night light
+ac	climate.kids_room
+A	bathroom	Bathroom
+al	light.bathroom_mirror	Bathroom mirror
+at	sensor.bathroom_temperature
+aa	binary_sensor.bathroom_leak	moisture	Bathroom leak
+F	downstairs	0	Downstairs
+A	hallway	Hallway
+al	light.hallway	Hallway
+ap	binary_sensor.front_door_motion
+ao	binary_sensor.front_door	door	Front door
+A	living_room	Living Room
+al	light.floor_lamp	Floor lamp
+al	light.living_room_ceiling	Living Room ceiling
+al	light.reading_lamp	Reading lamp
+al	light.side_lamp	Side lamp
+al	light.tv_strip	TV strip
+ap	binary_sensor.living_room_motion
+am	media_player.living_room_speaker	Living Room speaker
+ac	climate.living_room
+A	kitchen	Kitchen
+al	light.kitchen_ceiling	Kitchen ceiling
+al	light.kitchen_island	Kitchen island
+al	light.kitchen_strip	Kitchen strip
+ap	binary_sensor.kitchen_presence
+am	media_player.kitchen_radio	Kitchen radio
+ao	binary_sensor.back_door	door	Back door
+ao	binary_sensor.dishwasher_door	door	Dishwasher door
+aa	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+A	study	Study
+al	light.desk_lamp	Desk lamp
+ap	binary_sensor.study_motion
+am	media_player.study_speaker	Study speaker
+at	sensor.study_temperature
+F	-	-1	Other
+A	garden	Garden
+al	light.string_lights	String lights
+END
+
+=== house.inv | study
+MOSAIC-PLAN 1
+H	study	Study
+W	weather.forecast_home
+C	climate.bedroom	Bedroom
+C	climate.kids_room	Kids Room
+C	climate.living_room	Living Room
+M	media_player.study_speaker
+S	media_player.kitchen_radio
+S	media_player.living_room_speaker
+P	media_player.bedroom_speaker
+P	media_player.living_room_tv
+P	media_player.web_browser
+L	light.desk_lamp	
+EP	sensor.house_power
+ET	sensor.energy_today
+Q	sensor.example_air_city_index_aqi	sensor.example_air_city_index_category	sensor.example_air_city_index_dominant_pollutant	Example Air
+QP	sensor.example_air_pm2_5
+QP	sensor.example_air_nitrogen_dioxide
+K	camera.front_garden	Garden
+K	camera.front_door_live_view	Hallway
+K	camera.hallway	Hallway
+TI	timer.laundry
+TI	timer.pasta
+CA	calendar.bin_days
+CA	calendar.family
+CV	cover.garage_door
+CV	cover.living_room_blinds
+LK	lock.front_door
+DR	binary_sensor.back_door
+DR	binary_sensor.dishwasher_door
+DR	binary_sensor.front_door
+RM	todo.reminders
+AR	b	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	b	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+AR	b	binary_sensor.back_door	door	Back door
+AR	b	binary_sensor.bedroom_window	window	Bedroom window
+AR	b	binary_sensor.dishwasher_door	door	Dishwasher door
+AR	b	binary_sensor.front_door	door	Front door
+AR	c	cover.garage_door	garage	Garage door
+AR	l	binary_sensor.smoke_alarm_battery	battery	Smoke alarm battery
+AR	l	sensor.hallway_sensor_battery	battery	Hallway sensor battery
+AR	o	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	o	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+DB	event.front_door_ding	Front Doorbell	camera.front_door_live_view	binary_sensor.front_door_motion
+LP	person.alex
+LP	person.sam
+LD	binary_sensor.back_door	Back door
+LD	binary_sensor.front_door	Front door
+LD	cover.garage_door	Garage door
+LA	sensor.dishwasher_operation_state	Dishwasher	sensor.dishwasher_remaining_program_time	dishwasher
+LT	media_player.living_room_tv	Living Room
+F	upstairs	1	Upstairs
+A	bedroom	Bedroom
+al	light.bedside_left	Bedside left
+al	light.bedside_right	Bedside right
+am	media_player.bedroom_speaker	Bedroom speaker
+ao	binary_sensor.bedroom_window	window	Bedroom window
+ac	climate.bedroom
+A	kids_room	Kids Room
+al	light.night_light	Night light
+ac	climate.kids_room
+A	bathroom	Bathroom
+al	light.bathroom_mirror	Bathroom mirror
+at	sensor.bathroom_temperature
+aa	binary_sensor.bathroom_leak	moisture	Bathroom leak
+F	downstairs	0	Downstairs
+A	hallway	Hallway
+al	light.hallway	Hallway
+ap	binary_sensor.front_door_motion
+ao	binary_sensor.front_door	door	Front door
+A	living_room	Living Room
+al	light.floor_lamp	Floor lamp
+al	light.living_room_ceiling	Living Room ceiling
+al	light.reading_lamp	Reading lamp
+al	light.side_lamp	Side lamp
+al	light.tv_strip	TV strip
+ap	binary_sensor.living_room_motion
+am	media_player.living_room_speaker	Living Room speaker
+ac	climate.living_room
+A	kitchen	Kitchen
+al	light.kitchen_ceiling	Kitchen ceiling
+al	light.kitchen_island	Kitchen island
+al	light.kitchen_strip	Kitchen strip
+ap	binary_sensor.kitchen_presence
+am	media_player.kitchen_radio	Kitchen radio
+ao	binary_sensor.back_door	door	Back door
+ao	binary_sensor.dishwasher_door	door	Dishwasher door
+aa	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+A	study	Study
+al	light.desk_lamp	Desk lamp
+ap	binary_sensor.study_motion
+am	media_player.study_speaker	Study speaker
+at	sensor.study_temperature
+F	-	-1	Other
+A	garden	Garden
+al	light.string_lights	String lights
+END
+
+=== house.inv | Bedroom
+MOSAIC-PLAN 1
+H	bedroom	Bedroom
+W	weather.forecast_home
+C	climate.bedroom	Bedroom
+C	climate.kids_room	Kids Room
+C	climate.living_room	Living Room
+M	media_player.bedroom_speaker
+S	media_player.kitchen_radio
+S	media_player.living_room_speaker
+S	media_player.study_speaker
+P	media_player.living_room_tv
+P	media_player.web_browser
+L	light.bedside_left	
+L	light.bedside_right	
+EP	sensor.house_power
+ET	sensor.energy_today
+Q	sensor.example_air_city_index_aqi	sensor.example_air_city_index_category	sensor.example_air_city_index_dominant_pollutant	Example Air
+QP	sensor.example_air_pm2_5
+QP	sensor.example_air_nitrogen_dioxide
+K	camera.front_garden	Garden
+K	camera.front_door_live_view	Hallway
+K	camera.hallway	Hallway
+TI	timer.laundry
+TI	timer.pasta
+CA	calendar.bin_days
+CA	calendar.family
+CV	cover.garage_door
+CV	cover.living_room_blinds
+LK	lock.front_door
+DR	binary_sensor.back_door
+DR	binary_sensor.dishwasher_door
+DR	binary_sensor.front_door
+RM	todo.reminders
+AR	b	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	b	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+AR	b	binary_sensor.back_door	door	Back door
+AR	b	binary_sensor.bedroom_window	window	Bedroom window
+AR	b	binary_sensor.dishwasher_door	door	Dishwasher door
+AR	b	binary_sensor.front_door	door	Front door
+AR	c	cover.garage_door	garage	Garage door
+AR	l	binary_sensor.smoke_alarm_battery	battery	Smoke alarm battery
+AR	l	sensor.hallway_sensor_battery	battery	Hallway sensor battery
+AR	o	binary_sensor.bathroom_leak	moisture	Bathroom leak
+AR	o	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+DB	event.front_door_ding	Front Doorbell	camera.front_door_live_view	binary_sensor.front_door_motion
+LP	person.alex
+LP	person.sam
+LD	binary_sensor.back_door	Back door
+LD	binary_sensor.front_door	Front door
+LD	cover.garage_door	Garage door
+LA	sensor.dishwasher_operation_state	Dishwasher	sensor.dishwasher_remaining_program_time	dishwasher
+LT	media_player.living_room_tv	Living Room
+F	upstairs	1	Upstairs
+A	bedroom	Bedroom
+al	light.bedside_left	Bedside left
+al	light.bedside_right	Bedside right
+am	media_player.bedroom_speaker	Bedroom speaker
+ao	binary_sensor.bedroom_window	window	Bedroom window
+ac	climate.bedroom
+A	kids_room	Kids Room
+al	light.night_light	Night light
+ac	climate.kids_room
+A	bathroom	Bathroom
+al	light.bathroom_mirror	Bathroom mirror
+at	sensor.bathroom_temperature
+aa	binary_sensor.bathroom_leak	moisture	Bathroom leak
+F	downstairs	0	Downstairs
+A	hallway	Hallway
+al	light.hallway	Hallway
+ap	binary_sensor.front_door_motion
+ao	binary_sensor.front_door	door	Front door
+A	living_room	Living Room
+al	light.floor_lamp	Floor lamp
+al	light.living_room_ceiling	Living Room ceiling
+al	light.reading_lamp	Reading lamp
+al	light.side_lamp	Side lamp
+al	light.tv_strip	TV strip
+ap	binary_sensor.living_room_motion
+am	media_player.living_room_speaker	Living Room speaker
+ac	climate.living_room
+A	kitchen	Kitchen
+al	light.kitchen_ceiling	Kitchen ceiling
+al	light.kitchen_island	Kitchen island
+al	light.kitchen_strip	Kitchen strip
+ap	binary_sensor.kitchen_presence
+am	media_player.kitchen_radio	Kitchen radio
+ao	binary_sensor.back_door	door	Back door
+ao	binary_sensor.dishwasher_door	door	Dishwasher door
+aa	binary_sensor.kitchen_smoke	smoke	Kitchen smoke
+A	study	Study
+al	light.desk_lamp	Desk lamp
+ap	binary_sensor.study_motion
+am	media_player.study_speaker	Study speaker
+at	sensor.study_temperature
+F	-	-1	Other
+A	garden	Garden
+al	light.string_lights	String lights
+END
+
+=== flat.inv | 
+MOSAIC-PLAN 1
+M	media_player.lounge
+M	media_player.study
+L	light.lounge_all	Lounge
+L	light.study_1	Study
+L	light.study_2	Study
+L	light.study_3	Study
+F	-	0	
+A	lounge	Lounge
+al	light.lounge_all	Lounge lights
+am	media_player.lounge	Lounge
+A	study	Study
+al	light.study_1	Study 1
+al	light.study_2	Study 2
+al	light.study_3	Study 3
+am	media_player.study	Study
+END

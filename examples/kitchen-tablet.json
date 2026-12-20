@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/profile.schema.json",
+  "mosaic_profile": 1,
+  "name": "Kitchen tablet",
+  "settings": {
+    "theme.id": "daylight",
+    "layout.preset": "dashboard",
+    "layout.more_pages": 1,
+    "layout.page_slide": false,
+    "layout.hint_small": ["lights"]
+  },
+  "cards": [
+    { "type": "clock", "pin": true },
+    { "type": "timers", "always": true },
+    { "type": "climate", "size": "big" },
+    { "type": "climate", "id": "climate_bedroom", "source": "bedroom", "size": "small" },
+    { "type": "media", "size": "glance" },
+    { "type": "energy", "hide": true }
+  ],
+  "pages": [
+    { "room": "kitchen" },
+    { "id": "focus", "name": "Focus", "cards": [{ "type": "clock" }, { "type": "timers", "always": true }] }
+  ]
+}

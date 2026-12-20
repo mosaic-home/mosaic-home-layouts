@@ -1,0 +1,72 @@
+# From a profile to a layout
+
+A display turns its cards into rectangles with a solver: a function of the screen, the cards that have something
+to show, the profile's wishes and the layout that was there before. The same input always gives the same layout.
+
+## Cards ask for space
+
+A card with something to show makes a claim. Its priority depends on what it has to say at that moment: a ringing
+timer outranks playing music, which outranks a clock. A card with nothing to show makes no claim.
+
+The profile changes the claims:
+
+| In the profile | Effect on the claim |
+|---|---|
+| Order of `cards` | Preference: earlier cards are kept when not everything fits |
+| `size: "big"` | Regions smaller than a full card are not valid for it |
+| `size: "small"` | Compact is the largest it may be |
+| `size: "glance"` | A chip is the largest it may be |
+| `pin` | Considered before all others, and its weight counts one and a half times |
+| `always` | Hidden only when no layout can show it |
+| `hide` | No claim |
+
+When "big" and "small" meet on one card, "small" wins.
+
+## Sizes of a card
+
+| Variant | What it is |
+|---|---|
+| glance | A chip in the header row |
+| compact | The essentials |
+| normal | A full card |
+| expanded | Everything the card has |
+
+Each card type has a smallest size in dp for each variant. A region gets the largest variant that fits it.
+
+## The solver
+
+1. Take the screen without its safe area and margins.
+2. Make candidates: templates of 1 to n regions, with and without a row of chips.
+3. For each candidate, try the claims in its regions.
+4. Skip what is not valid: a region too small for its card, or with sides beyond 4.5 : 1.
+5. Score the rest. The best score wins; on a tie, the earlier template.
+
+The score adds up what each region is worth, then takes off the cost of crowding:
+
+```
+weight = priority^1.35 / 10            (× 1.5 when pinned)
+score += weight × (variant value + growth × share of the area × 1.5)
+score += weight × stability × 0.5 × overlap with its previous place
+```
+
+The variant values are 0.25 for glance, 0.55 for compact, 0.8 for normal and 1 for expanded. `growth` says how much
+a card gains from extra space. The overlap term keeps cards where they were unless moving them is worth it.
+
+## Presets
+
+`layout.preset` changes the weights, not the method:
+
+| Preset | Result |
+|---|---|
+| `adaptive` | The default: balanced by priority |
+| `focus` | One card; the others wait as chips |
+| `dashboard` | As much as possible at once, in even tiles |
+| `split` | Two even halves; the others as chips |
+| `ambient` | The clock, until something is urgent |
+| `media` | The player first while it plays or is paused |
+| `slim_media` | The player in a narrow column, never the largest card |
+
+## Editing
+
+Because a profile has no positions, an editor needs only a few actions: move a card earlier or later, change its
+size, pin it, hide it, choose a preset. All of them work with a remote control as well as by touch.

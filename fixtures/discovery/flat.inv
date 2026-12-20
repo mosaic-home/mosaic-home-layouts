@@ -1,0 +1,19 @@
+MOSAIC-INV 1
+H	
+A	lounge		Lounge
+A	study		Study
+E	light.lounge_1	lounge			Lounge 1
+E	light.lounge_2	lounge			Lounge 2
+E	light.lounge_3	lounge			Lounge 3
+E	light.lounge_4	lounge			Lounge 4
+E	light.lounge_5	lounge			Lounge 5
+E	light.lounge_6	lounge			Lounge 6
+E	light.lounge_7	lounge			Lounge 7
+E	light.study_1	study			Study 1
+E	light.study_2	study			Study 2
+E	light.study_3	study			Study 3
+E	light.lounge_all	lounge	g		Lounge lights
+E	media_player.lounge	lounge		speaker	Lounge
+E	media_player.study	study		speaker	Study
+G	light.lounge_all	light.lounge_1,light.lounge_2,light.lounge_3,light.lounge_4,light.lounge_5,light.lounge_6,light.lounge_7
+END	0

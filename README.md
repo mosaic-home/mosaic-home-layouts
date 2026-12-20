@@ -1,0 +1,59 @@
+# Mosaic Home layouts
+
+What a Mosaic display shows is described by one JSON file, its **profile**: settings, cards, pages and, if
+wanted, the Home Assistant entities behind them. This repository holds that format and the rules that go with
+it, so a microcontroller screen, a wall tablet and a TV all read the same profile.
+
+```json
+{
+  "$schema": "./schema/profile.schema.json",
+  "mosaic_profile": 1,
+  "settings": { "layout.preset": "dashboard" },
+  "cards": [
+    { "type": "clock", "pin": true },
+    { "type": "climate", "size": "big" }
+  ],
+  "pages": [{ "room": "kitchen" }]
+}
+```
+
+A profile says **what** to show and how much each card matters, never where it goes. Each display works out the
+positions for its own screen and for what is happening at that moment.
+
+| Here | What it is |
+|---|---|
+| [`schema/profile.schema.json`](schema/profile.schema.json) | The format, as a JSON Schema. Editors use it to complete keys and underline mistakes |
+| [`docs/format.md`](docs/format.md) | The format in words |
+| [`docs/layout.md`](docs/layout.md) | How a profile becomes a layout |
+| [`docs/discovery.md`](docs/discovery.md) | What is shown when a profile names no entities |
+| [`fixtures/`](fixtures/) | Test cases every implementation runs |
+| [`examples/`](examples/) | Profiles to start from |
+
+There is no renderer here and nothing to install.
+
+## Check a profile
+
+Needs Node 22.18 or newer:
+
+```sh
+node tools/check.ts my-profile.json
+```
+
+## Use it in a display
+
+Copy the schema and the test cases into your project, and commit the copy:
+
+```sh
+node tools/copy.ts ../my-display/layouts           # writes schema/, fixtures/ and VERSION
+node tools/copy.ts ../my-display/layouts --check   # fails when the copy is out of date
+```
+
+`VERSION` names the commit the copy came from. Then run the test cases against your own parser and discovery:
+
+- `fixtures/profile-cases.json`: profiles to accept, and profiles to refuse with the place of the mistake
+  (`error`).
+- `fixtures/discovery/`: inventories of made-up homes and what must be picked from them.
+
+## Licence
+
+[Apache-2.0](LICENSE)
