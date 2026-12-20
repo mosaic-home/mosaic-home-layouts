@@ -1,5 +1,6 @@
 // The solver gives the layout of every case in fixtures/layout-cases.json. Run by tools/check.ts.
 
+import { cardType } from '../src/cards.ts';
 import { applyPreset, presetParams, PRESETS } from '../src/presets.ts';
 import { defaultParams, reserveOrb, solveLayout, type Card, type Layout, type Params, type Rect, type Screen } from '../src/solver.ts';
 
@@ -25,6 +26,11 @@ const layoutOut = (l: Layout): object => ({
 });
 
 export function checkSolver(cases: any, expect: (ok: boolean, what: string) => void): void {
+  for (const card of Object.values<any[]>(cases.card_sets).flat()) {
+    const t = cardType(card.type);
+    const same = t && JSON.stringify([t.sizes, t.growth]) === JSON.stringify([card.sizes, card.growth]);
+    expect(same === true, `card type ${card.type}: sizes and growth are those of the cases`);
+  }
   for (const c of cases.cases) {
     const s = cases.screens[c.screen];
     const screen: Screen = { ...s, safeArea: s.safe_area };
