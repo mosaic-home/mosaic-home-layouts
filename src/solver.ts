@@ -290,6 +290,14 @@ function wideTemplates(c: Rect, n: number, gap: number): Arrangement[] {
   return out;
 }
 
+/** The same screens upright: two even columns. */
+function tallTemplates(c: Rect, n: number, gap: number): Arrangement[] {
+  if (aspect(c) > f(1 / f(1.3)) || n < 6 || n > 8) return [];
+  const [left, rest] = split(c, 0.5, gap, true);
+  const first = Math.trunc((n + 1) / 2);
+  return [arrangement(`dash${first}+${n - first}-v`, [...divide(left, first, gap, false), ...divide(rest, n - first, gap, false)])];
+}
+
 function arrangements(c: Rect, n: number, params: Params): Arrangement[] {
   if (n === 0) return [arrangement('empty', [])];
   if (n === 1) return [arrangement('single', [c])];
@@ -301,7 +309,7 @@ function arrangements(c: Rect, n: number, params: Params): Arrangement[] {
   if (!portrait) out.push(...templates(c, n, params.gap, true, even));
   if (!landscape) out.push(...templates(c, n, params.gap, false, even));
   if (portrait && n === 4) out.push(grid2x2(c, params.gap));
-  if (params.wideTemplates) out.push(...wideTemplates(c, n, params.gap));
+  if (params.wideTemplates) out.push(...wideTemplates(c, n, params.gap), ...tallTemplates(c, n, params.gap));
   return out;
 }
 

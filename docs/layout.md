@@ -36,7 +36,8 @@ Each card type has a smallest size in dp for each variant. A region gets the lar
 ## The solver
 
 1. Take the screen without its safe area and margins.
-2. Make candidates: templates of 1 to n regions, with and without a row of chips.
+2. Make candidates: templates of 1 to n regions, with and without a row of chips. The largest screens have up to 8, in
+   two even rows, or in two even columns when upright.
 3. For each candidate, try the claims in its regions.
 4. Skip what is not valid: a region too small for its card, or with sides beyond 4.5 : 1.
 5. Score the rest. The best score wins; on a tie, the earlier template.
