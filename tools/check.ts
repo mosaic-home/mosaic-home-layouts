@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repeatedIds, schemaMistakes, type Mistake, type Schema } from '../src/validate.ts';
+import { checkDiscovery } from './check-discovery.ts';
 import { checkSolver } from './check-solver.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,7 @@ if (files.length === 0) {
   }
 
   checkSolver(layouts, expect);
+  checkDiscovery(join(root, 'fixtures/discovery'), expect);
 
   files.push(...readdirSync(join(root, 'examples')).map((f) => join(root, 'examples', f)));
 }

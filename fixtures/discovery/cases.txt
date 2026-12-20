@@ -325,3 +325,20 @@ al	light.study_2	Study 2
 al	light.study_3	Study 3
 am	media_player.study	Study
 END
+
+=== names.inv | lodge
+MOSAIC-PLAN 1
+H	lodge	Lodge
+DR	binary_sensor.fridge_side_door
+DR	binary_sensor.side_door
+AR	b	binary_sensor.fridge_side_door	door	Side door
+AR	b	binary_sensor.side_door	door	Side door
+DB	event.gate_ring	Gate		
+DB	event.spring	Spring		
+LP	person.alex
+LD	binary_sensor.side_door	Side door
+F	-	0	
+A	lodge	Lodge
+ao	binary_sensor.fridge_side_door	door	Side door
+ao	binary_sensor.side_door	door	Side door
+END

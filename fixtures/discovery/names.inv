@@ -1,0 +1,9 @@
+MOSAIC-INV 1
+H
+A	lodge		Lodge
+E	binary_sensor.fridge_side_door	lodge		door	Side door
+E	binary_sensor.side_door	lodge		door	Side door
+E	event.gate_ring	lodge	r	doorbell	Gate Ring
+E	event.spring	lodge	r	doorbell	Spring
+E	person.alex				Alex
+END	0

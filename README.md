@@ -28,7 +28,7 @@ positions for its own screen and for what is happening at that moment.
 | [`docs/discovery.md`](docs/discovery.md) | What is shown when a profile names no entities |
 | [`fixtures/`](fixtures/) | Test cases every implementation runs |
 | [`examples/`](examples/) | Profiles to start from |
-| [`src/`](src/) | The layout rules in TypeScript: solver, presets, card sizes and the profile's checks, tested with the cases |
+| [`src/`](src/) | The layout rules and discovery in TypeScript: solver, presets, card sizes, the profile's checks and what is picked from a home, tested with the cases |
 | [`builder/`](builder/) | The layout builder's page |
 
 The format, the rules and the checks need nothing installed; only working on the builder does.
