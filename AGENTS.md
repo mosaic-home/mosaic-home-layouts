@@ -5,7 +5,7 @@ discovery rules of every Mosaic display.
 
 ## Rules
 
-- **The format changes here first.** Displays copy `schema/` and `fixtures/` with `tools/copy.ts` and never edit
+- **The format changes here first.** Displays copy `schema/`, `fixtures/` (and `src/`, with `--src`) with `tools/copy.ts` and never edit
   their copy. A new setting or card type is added to the schema here, then picked up by each display.
 - **No positions in a profile.** It says what to show and how much it matters; each display places it.
 - **No assumptions about a home.** No card, default or rule may expect a home to have something, or treat one kind

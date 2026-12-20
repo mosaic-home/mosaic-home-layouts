@@ -56,6 +56,8 @@ node tools/copy.ts ../my-display/layouts           # writes schema/, fixtures/ a
 node tools/copy.ts ../my-display/layouts --check   # fails when the copy is out of date
 ```
 
+A display written in TypeScript adds `--src` to both commands, and gets the rules themselves in `src/`.
+
 `VERSION` names the commit the copy came from. Then run the test cases against your own parser and discovery:
 
 - `fixtures/profile-cases.json`: profiles to accept, and profiles to refuse with the place of the mistake
