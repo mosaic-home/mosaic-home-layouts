@@ -15,12 +15,24 @@ discovery rules of every Mosaic display.
   `fixtures/layout-cases.json`. A case must fail before the change and pass after it.
 - **Public and generic.** Made-up homes only: no real names, places, addresses, entity ids or tokens.
 - **Written from scratch.** No code, data or wording from other projects.
-- **No dependencies.** The tools run on Node alone.
+- **No dependencies in `src/` and `tools/`.** They run on Node alone. Only `builder/` uses packages: the published design
+  system, icons and the bundler, pinned to exact versions.
 
 ## Checks
 
 `npm run check` must pass. It refuses a schema keyword it doesn't know: teach `tools/check.ts` the keyword, or the
 check would silently stop covering it.
+
+## The builder
+
+`npm install`, then `npm run builder` serves it; `npm run typecheck` and `npm run build` must pass. A push to `main`
+publishes it (`.github/workflows/pages.yml`); nothing built is committed.
+
+- The settings panel is made from the schema's descriptions (`Section: Label. Detail`), so a new setting needs no
+  code. A new card type needs its sizes and situations in `src/cards.ts` and a sample in `builder/preview.ts`.
+- The preview must show what a display would: it only goes through `src/profile.ts`, with no layout rules of its own.
+- The pretend home and the screen are for the preview only and never reach the exported profile.
+- Look at it on a tablet, round and small screen, and at phone width, in light and dark, after a change.
 
 ## Compatibility
 

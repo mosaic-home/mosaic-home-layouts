@@ -1,13 +1,23 @@
 {
   "name": "mosaic-home-layouts",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "The layout profile shared by Mosaic displays: schema, rules and test cases",
+  "description": "The layout profile shared by Mosaic displays: schema, rules, test cases and the layout builder",
   "license": "Apache-2.0",
   "type": "module",
   "engines": { "node": ">=22.18" },
   "scripts": {
     "check": "node tools/check.ts",
-    "copy": "node tools/copy.ts"
+    "copy": "node tools/copy.ts",
+    "typecheck": "tsc",
+    "builder": "vite builder",
+    "build": "vite build builder"
+  },
+  "devDependencies": {
+    "@mdi/js": "7.4.47",
+    "@mosaic-home/design-system": "0.2.0",
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.4"
   }
 }
