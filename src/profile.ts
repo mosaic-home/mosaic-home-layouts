@@ -120,12 +120,13 @@ export const presetOf = (profile: Profile): Preset => PRESETS.find((p) => p.id =
 const ROOMS_BUTTON = 112;
 
 export interface LayoutOptions {
-  /** A page with its own cards: a title bar takes the header row, and there are no chips and no preset. */
+  /** A page with its own cards: a title bar takes the header row, and there are no chips. The profile's preset is for home only. */
   titled?: boolean;
   /** The home has a Rooms button in the header. */
   rooms?: boolean;
   /** The home has Assist, so the voice button may take its place. */
   assist?: boolean;
+  /** Instead of the profile's. */
   preset?: Preset;
   previous?: Layout;
 }
@@ -139,7 +140,7 @@ export interface PageLayout {
 
 export function layoutPage(profile: Profile, cards: readonly Card[], on: Screen, options: LayoutOptions = {}): PageLayout {
   const settings = profile.settings ?? {};
-  const preset = options.titled ? PRESETS[0]! : (options.preset ?? presetOf(profile));
+  const preset = options.preset ?? (options.titled ? PRESETS[0]! : presetOf(profile));
   let text = TEXT_SCALE[String(settings['display.text_size'])] ?? 1;
   if (on.class === 'wearable') text = 1 + (text - 1) * 0.4; // its one card is large already
   const screen = { ...on, scale: on.scale * text };
