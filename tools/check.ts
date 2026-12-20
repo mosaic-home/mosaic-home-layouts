@@ -112,6 +112,20 @@ if (files.length === 0) {
   const used = [...cases.matchAll(/^=== (\S+) \|/gm)].map((m) => m[1]);
   expect(used.length > 0 && (cases.match(/^END$/gm) ?? []).length === used.length, 'discovery: every case ends with END');
   for (const f of new Set([...used, ...inventories])) expect(used.includes(f) && inventories.includes(f), `discovery: ${f} is both a file and used by a case`);
+  // Layouts: every card is placed or hidden, inside the screen, and no two share space.
+  const layouts = read(join(root, 'fixtures/layout-cases.json'));
+  for (const c of layouts.cases) {
+    const name = `layout ${c.screen}, ${c.preset}, ${c.cards}`;
+    const screen = layouts.screens[c.screen];
+    const cards: any[] = c.layout.cards;
+    const ids = (list: string[]): string => [...list].sort().join();
+    expect(ids(layouts.card_sets[c.cards].map((x: any) => x.id)) === ids([...cards.map((x) => x.id), ...c.layout.hidden]), `${name}: every card is placed or hidden`);
+    expect(cards.every(({ rect: [x, y, w, h] }) => x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= screen.width && y + h <= screen.height), `${name}: inside the screen`);
+    // Overlays cover other cards, and the card that fills a round screen lies under its chips.
+    const flat = cards.filter((x) => x.role !== 'overlay' && !x.circular).map((x) => x.rect);
+    expect(flat.every(([x, y, w, h], i) => flat.slice(i + 1).every(([p, q, r, s]) => x >= p + r || p >= x + w || y >= q + s || q >= y + h)), `${name}: no overlap`);
+  }
+
   files.push(...readdirSync(join(root, 'examples')).map((f) => join(root, 'examples', f)));
 }
 

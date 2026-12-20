@@ -11,7 +11,8 @@ discovery rules of every Mosaic display.
 - **No assumptions about a home.** No card, default or rule may expect a home to have something, or treat one kind
   of device differently from another. A behaviour is a setting, it covers everything alike, and the person sets it.
 - **Every rule has a case.** A change to the format adds a case to `fixtures/profile-cases.json`; a change to what
-  is discovered changes `fixtures/discovery/`. A case must fail before the change and pass after it.
+  is discovered changes `fixtures/discovery/`; a change to the solver changes
+  `fixtures/layout-cases.json`. A case must fail before the change and pass after it.
 - **Public and generic.** Made-up homes only: no real names, places, addresses, entity ids or tokens.
 - **Written from scratch.** No code, data or wording from other projects.
 - **No dependencies.** The tools run on Node alone.

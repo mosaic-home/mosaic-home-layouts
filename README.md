@@ -52,6 +52,7 @@ node tools/copy.ts ../my-display/layouts --check   # fails when the copy is out 
 
 - `fixtures/profile-cases.json`: profiles to accept, and profiles to refuse with the place of the mistake
   (`error`).
+- `fixtures/layout-cases.json`: screens, sets of cards and presets, with the layout each must give.
 - `fixtures/discovery/`: inventories of made-up homes and what must be picked from them.
 
 ## Licence

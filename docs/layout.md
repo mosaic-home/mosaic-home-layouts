@@ -40,6 +40,7 @@ Each card type has a smallest size in dp for each variant. A region gets the lar
 3. For each candidate, try the claims in its regions.
 4. Skip what is not valid: a region too small for its card, or with sides beyond 4.5 : 1.
 5. Score the rest. The best score wins; on a tie, the earlier template.
+6. When nothing is valid, try every card in a single region. A card that fits nowhere is hidden.
 
 The score adds up what each region is worth, then takes off the cost of crowding:
 
@@ -65,6 +66,19 @@ a card gains from extra space. The overlap term keeps cards where they were unle
 | `ambient` | The clock, until something is urgent |
 | `media` | The player first while it plays or is paused |
 | `slim_media` | The player in a narrow column, never the largest card |
+
+## The test cases
+
+`fixtures/layout-cases.json` fixes the numbers this page describes in words: for each case a screen, a set of cards
+and a preset, then the parameters in force (`params`) and the layout (`layout`). Rectangles are `[x, y, width,
+height]` in pixels; `sizes` are the smallest `[width, height]` in dp for glance, compact, normal and expanded.
+Priorities, sizes and `growth` in a set are what the cards ask for before the preset changes them.
+
+- `orb`: space is kept free for a round voice button at the bottom.
+- `after`: that set was laid out first, on the same screen, and is the previous layout.
+
+Rectangles, variants and roles must be equal. `score` is rounded to three decimals and is there to help find a
+difference.
 
 ## Editing
 
