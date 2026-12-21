@@ -13,10 +13,10 @@ The profile changes the claims:
 | In the profile | Effect on the claim |
 |---|---|
 | Order of `cards` | Preference: earlier cards are kept when not everything fits |
-| `size: "big"` | Regions smaller than a full card are not valid for it |
-| `size: "small"` | Compact is the largest it may be |
-| `size: "glance"` | A chip is the largest it may be |
-| `pin` | Considered before all others, and its weight counts one and a half times |
+| `size: "big"` | Regions smaller than a full card are not valid for it, it is never a chip, and it stays on screen while it has something to show |
+| `size: "small"` | Compact is the largest it may be, more space adds nothing to it, and it never has the only region while the others could wait as chips |
+| `size: "glance"` | A chip is the largest it may be, and more space adds nothing to it |
+| `pin` | Takes the first region (top left, or the hero); kept small, with one region, it is the first chip. Its weight counts one and a half times |
 | `always` | Hidden only when no layout can show it |
 | `hide` | No claim |
 
@@ -39,7 +39,8 @@ Each card type has a smallest size in dp for each variant. A region gets the lar
 2. Make candidates: templates of 1 to n regions, with and without a row of chips. The largest screens have up to 8, in
    two even rows, or in two even columns when upright.
 3. For each candidate, try the claims in its regions.
-4. Skip what is not valid: a region too small for its card, or with sides beyond 4.5 : 1.
+4. Skip what is not valid: a region too small for its card, with sides beyond 4.5 : 1, or a pinned card anywhere but
+   the first region.
 5. Score the rest. The best score wins; on a tie, the earlier template.
 6. When nothing is valid, try every card in a single region. A card that fits nowhere is hidden.
 
@@ -56,7 +57,8 @@ a card gains from extra space. The overlap term keeps cards where they were unle
 
 ## Presets
 
-`layout.preset` changes the weights, not the method:
+`layout.preset` changes the weights, not the method. A card the person asked to see always, or large, stays on screen
+whatever the preset:
 
 | Preset | Result |
 |---|---|

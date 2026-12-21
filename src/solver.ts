@@ -419,6 +419,12 @@ export function solveLayout(screen: Screen, params: Params, cards: readonly Card
   const weights = regional.map(weightOf);
   const before = regional.map((c) => previous?.cards.find((p) => p.id === c.id));
   const kept = (i: number): boolean => regional[i]!.keepVisible ?? false;
+  /** A pinned card comes first in the list, and takes the first region. */
+  const pinned = regional[0]?.pin ?? false;
+  /** Kept small (compact at most): it never fills the screen alone while another card could, and the first of it is a chip. */
+  const small = (i: number): boolean => SIZES.indexOf(regional[i]!.max) < SIZES.indexOf('normal');
+  /** Asked to be a full card at least: never a chip. */
+  const big = (i: number): boolean => SIZES.indexOf(regional[i]!.min ?? 'glance') >= SIZES.indexOf('normal');
 
   const maxRegions = Math.min(params.maxRegions, regional.length);
   const chipScale = headerStrip ? params.headerScale : 1;
@@ -439,6 +445,7 @@ export function solveLayout(screen: Screen, params: Params, cards: readonly Card
     const chips: Slot[] = [];
     let x = strip.x;
     for (const card of queue) {
+      if (big(card)) continue;
       const [width, height] = regional[card]!.sizes[0] ?? [0, 0];
       if (width <= 0 || height <= 0) continue;
       const w = round(f(width * f(fitScale * chipScale)));
@@ -455,8 +462,13 @@ export function solveLayout(screen: Screen, params: Params, cards: readonly Card
   }
 
   /** Scores one candidate: card `order[i]` in region `i`, the rest as chips (with a strip) or hidden. */
-  function consider(option: Arrangement, order: readonly number[], heroAt: number, total: number, strip: Rect | null): void {
+  function consider(option: Arrangement, order: readonly number[], heroAt: number, total: number, strip: Rect | null, first: boolean): void {
     const n = order.length;
+    // One region, while the others could wait as chips: never a small card's. A small card that is first is then the first chip.
+    const alone = n === 1 && regional.length > 1 && params.allowStrip;
+    if (alone && small(order[0]!)) return;
+    const firstChip = first && alone && small(0);
+    if (firstChip ? strip === null : first && order[0] !== 0) return;
     let score = 0;
     const slots: Slot[] = [];
     for (let i = 0; i < n; i++) {
@@ -482,7 +494,7 @@ export function solveLayout(screen: Screen, params: Params, cards: readonly Card
     }
 
     const rest = regional.map((_, i) => i).filter((i) => !order.includes(i));
-    const queue = [...rest.filter(kept), ...rest.filter((i) => !kept(i))];
+    const queue = [...rest.filter((i) => firstChip && i === 0), ...rest.filter((i) => kept(i) && !(firstChip && i === 0)), ...rest.filter((i) => !kept(i) && !(firstChip && i === 0))];
     if (strip) {
       const chips = placeChips(queue, strip);
       if (!chips.length) return;
@@ -554,7 +566,7 @@ export function solveLayout(screen: Screen, params: Params, cards: readonly Card
         option.shapes.forEach((r, i) => {
           if (area(r) > area(option.shapes[heroAt]!)) heroAt = i;
         });
-        for (const order of everyOrder ? orders(k, n) : heroOrders(k, n, heroAt, kept)) consider(option, order, heroAt, total, strip);
+        for (const order of everyOrder ? orders(k, n) : heroOrders(k, n, heroAt, kept)) consider(option, order, heroAt, total, strip, pinned && !anyCard);
       }
     }
   }

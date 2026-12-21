@@ -76,14 +76,21 @@ function toCard(card: ProfileCard, bias: number, now: Situation, settings: Profi
     type: card.type,
     priority: now.priority + order,
     sizes: kind.sizes,
-    growth: kind.growth,
+    // A card kept small gains nothing from more space, so it never takes a large region.
+    growth: SIZES.indexOf(max) < SIZES.indexOf('normal') ? 0 : kind.growth,
     max,
     min: smaller(min, max),
     pin: (card.pin ?? false) || settings['layout.pinned'] === id,
-    keepVisible: (now.keep ?? false) || (card.always ?? false) || listed('hint_always'),
+    // A card asked to be large is a full card while it shows, never a chip: so it is kept on screen too.
+    keepVisible: (now.keep ?? false) || (card.always ?? false) || listed('hint_always') || SIZES.indexOf(smaller(min, max)) >= SIZES.indexOf('normal'),
     overlay: kind.overlay ?? false,
   };
 }
+
+const listOf = (settings: Profile['settings'], setting: string): string[] => {
+  const ids = settings?.[`layout.${setting}`];
+  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+};
 
 const present = <T>(v: T | null): v is T => v !== null;
 
@@ -158,7 +165,12 @@ export function layoutPage(profile: Profile, cards: readonly Card[], on: Screen,
     params = { ...params, headerReserveLeft: Math.round(ROOMS_BUTTON * params.sizeScale * params.headerScale * screen.scale) };
   }
 
-  const layout = solveLayout(screen, params, cards.map((c) => applyPreset(c, preset)), options.previous);
+  // A preset may let cards that should stay visible go, but not one the person asked to see always, or large.
+  const small = listOf(settings, 'hint_small');
+  const wished = (profile.cards ?? []).filter((c) => !c.hide && (c.always || (c.size === 'big' && !small.includes(cardId(c)))));
+  const always = new Set([...wished.map(cardId), ...listOf(settings, 'hint_always'), ...listOf(settings, 'hint_big').filter((id) => !small.includes(id))]);
+  const claims = cards.map((c) => applyPreset(c, preset)).map((c) => (always.has(c.id) ? { ...c, keepVisible: true } : c));
+  const layout = solveLayout(screen, params, claims, options.previous);
   if (settings['layout.music_left'] === false && screen.width > screen.height && screen.shape !== 'round') {
     // The hero on the right: regions are mirrored, chips stay put.
     const { x, w } = layout.content;

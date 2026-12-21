@@ -81,7 +81,7 @@ export function applyPreset(card: Card, p: Preset): Card {
     ...card,
     priority: Math.max(card.priority + (t.bias ?? 0), t.floor ?? -Infinity),
     max: t.max && SIZES.indexOf(t.max) < SIZES.indexOf(card.max) ? t.max : card.max,
-    growth: t.growth ?? card.growth,
+    growth: card.growth === 0 ? 0 : (t.growth ?? card.growth),
     keepVisible: (card.keepVisible ?? false) && (p.keepsVisible ?? true),
   };
 }
